@@ -1,0 +1,120 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage[top=0.5in, bottom=0.5in, left=0.55in, right=0.55in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{fontawesome5}
+\usepackage{fontenc}
+\usepackage{inputenc}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{parskip}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=black,
+    linkcolor=black
+}
+
+% No page numbers
+\pagestyle{empty}
+
+\titleformat{\section}
+  {\vspace{-6pt}\scshape\raggedright\large}
+  {}{0em}{}
+  [\titlerule\vspace{-4pt}]
+
+% --- REFINED BULLET SETTINGS ---
+\setlist[itemize]{
+    leftmargin=30pt,
+    topsep=2pt,
+    itemsep=2pt,
+    parsep=0pt,
+    label={\vcenter{\hbox{\tiny$\bullet$}}}
+}
+
+% Custom commands
+\newcommand{\resumeItem}[1]{\item\small{#1}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & #2 \\
+    \textit{\small#3} & \textit{\small #4} \\
+  \end{tabular*}\vspace{-4pt}
+}
+
+% UPDATED: Removed 3rd and 4th arguments (Date/Link) to clear the right side
+\newcommand{\resumeProject}[2]{
+  \vspace{2pt}
+  \begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+    \textbf{#1} \textbar\ \small\textit{#2} & \\
+  \end{tabular*}\vspace{-4pt}
+}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+  {\Huge \textbf{\VAR{name}}} \\[4pt]
+  \small
+  \BLOCK{if location}\VAR{location} \textbar\ \BLOCK{endif}
+  \BLOCK{if phone}\VAR{phone} \textbar\ \BLOCK{endif}
+  \BLOCK{if email}\href{mailto:\VAR{email_raw}}{\VAR{email}} \textbar\ \BLOCK{endif}
+  \BLOCK{if linkedin}\href{\VAR{linkedin_raw}}{\VAR{linkedin_display}} \textbar\ \BLOCK{endif}
+  \BLOCK{if website}\href{\VAR{website_raw}}{\VAR{website_display}} \textbar\ \BLOCK{endif}
+  \BLOCK{if github}\href{\VAR{github_raw}}{\faGithub}\BLOCK{endif}
+\end{center}
+
+%-----------EDUCATION-----------
+\BLOCK{if education}
+\section{Education}
+\BLOCK{for edu in education}
+\resumeSubheading
+  {\VAR{edu.school}}{\VAR{edu.location}}
+  {\VAR{edu.degree}}{\VAR{edu.dates}}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+%-----------EXPERIENCE-----------
+\BLOCK{if experience}
+\section{Experience}
+\BLOCK{for job in experience}
+\resumeSubheading
+  {\VAR{job.company}}{\VAR{job.location}}
+  {\VAR{job.title}}{\VAR{job.dates}}
+\begin{itemize}
+  \BLOCK{for bullet in job.bullets}
+  \resumeItem{\VAR{bullet}}
+  \BLOCK{endfor}
+\end{itemize}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+%-----------PROJECTS-----------
+\BLOCK{if projects}
+\section{Projects}
+\BLOCK{for proj in projects}
+\resumeProject
+  {\VAR{proj.name}}{\VAR{proj.technologies}}
+\begin{itemize}
+  \BLOCK{for bullet in proj.bullets}
+  \resumeItem{\VAR{bullet}}
+  \BLOCK{endfor}
+\end{itemize}
+\BLOCK{endfor}
+\BLOCK{endif}
+
+%-----------SKILLS-----------
+\BLOCK{if skills}
+\section{Technical Skills}
+\begin{itemize}[leftmargin=10pt, label={}]
+  \small
+  \BLOCK{for skill in skills}
+  \item \textbf{\VAR{skill.category}:} \VAR{skill.entries | join(', ')}
+  \BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+\end{document}
